@@ -1,0 +1,26 @@
+=== OpenSSH ===
+[PASS] PermitRootLogin — effective 'no' via /etc/ssh/sshd_config.d/99-cis-hardening.conf:1:PermitRootLogin no
+[PASS] PasswordAuthentication — effective 'no' via /etc/ssh/sshd_config.d/99-cis-hardening.conf:2:PasswordAuthentication no
+[PASS] PermitEmptyPasswords — effective 'no' via no explicit config line (default)
+[PASS] X11Forwarding — effective 'no' via /etc/ssh/sshd_config.d/99-cis-hardening.conf:3:X11Forwarding no
+[PASS] MaxAuthTries — effective '4' via /etc/ssh/sshd_config.d/99-cis-hardening.conf:4:MaxAuthTries 4
+[PASS] IgnoreRhosts — effective 'yes' via no explicit config line (default)
+[PASS] LogLevel — effective 'verbose' via /etc/ssh/sshd_config.d/99-cis-hardening.conf:5:LogLevel VERBOSE
+
+=== Firewall ===
+[PASS] UFW active
+[PASS] UFW default incoming policy is deny
+[PASS] UFW allows SSH port 2222/tcp
+
+=== Services ===
+[PASS] Service avahi-daemon — active='inactive', enabled='disabled'
+[PASS] Service cups — active='inactive', enabled='disabled'
+[PASS] Service rpcbind — active='inactive', enabled='disabled'
+[PASS] Service bluetooth — active='inactive', enabled='disabled'
+[PASS] SSH daemon service is active
+
+=== Updates ===
+[PASS] unattended-upgrades package installed
+[FAIL] 7 actionable APT upgrades pending (0 phased)
+
+Summary: 16 passed, 1 failed (Report: /home/hussain/paper-trail-books-hardening/cis_compliance_report.txt)
