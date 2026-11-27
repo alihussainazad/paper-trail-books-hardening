@@ -164,6 +164,15 @@ else
   record_result "FAIL" "apt-get not available"
 fi
 
+TOTAL_COUNT=$((PASS_COUNT + FAIL_COUNT))
+TOP_SUMMARY="Compliance Score: ${PASS_COUNT}/${TOTAL_COUNT} passed (${FAIL_COUNT} failed)"
 log_line ""
 log_line "Summary: ${PASS_COUNT} passed, ${FAIL_COUNT} failed (Report: ${REPORT_FILE})"
+
+if grep -q "^Kernel:" "$REPORT_FILE"; then
+  awk -v sum="$TOP_SUMMARY" '
+    { print }
+    /^Kernel:/ && !done { print sum; done=1 }
+  ' "$REPORT_FILE" > "${REPORT_FILE}.tmp" && mv "${REPORT_FILE}.tmp" "$REPORT_FILE"
+fi
 [ "$FAIL_COUNT" -eq 0 ]
