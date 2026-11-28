@@ -12,6 +12,3 @@ Automated Linux server hardening configuration and CIS Benchmark compliance repo
 - `report.md` & `report.pdf` — Formatted Markdown compliance report and Pandoc PDF export.
 - `index.html` — Static web page linking to and embedding `report.pdf`.
 
-## Live Report
-- **Site:** https://alihussainazad.github.io/paper-trail-books-hardening/
-- **PDF:** https://alihussainazad.github.io/paper-trail-books-hardening/report.pdf
