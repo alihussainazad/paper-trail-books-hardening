@@ -56,7 +56,7 @@ Summary: 16 passed, 1 failed (Report: /home/hussain/paper-trail-books-hardening/
 ## Updates
 
 - **Before state:** `unattended-upgrades` was absent and APT package upgrades were pending.
-- **Change made:** Installed `unattended-upgrades` for automated security updates. The 7 actionable APT upgrades remain pending because running `full-upgrade` on this host would pull desktop/toolchain package changes outside the hardened server scope; security patches will be applied via `unattended-upgrades` while broader dependency upgrades are scheduled for a dedicated maintenance window.
+- **Change made:** Installed `unattended-upgrades`, and **explicitly accepted** the `[FAIL] 7 actionable APT upgrades pending (0 phased)` finding for the current report scope. Kali Rolling ships packages from `kali-rolling` rather than a separate `-security` pocket (`apt list --upgradable` shows 133 rolling updates currently—up from 7 at audit runtime—including `apache2`, `gcc-16`, `imagemagick`, and `kali-desktop-*` metapackages). Broad rolling/metapackage upgrades are deferred to a dedicated maintenance window to avoid disrupting the host workstation and toolchain.
 - **Evidence:**
 
 ```text
